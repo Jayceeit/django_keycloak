@@ -30,7 +30,7 @@ def get_user(request, origin_user):
 
 class BaseKeycloakMiddleware(MiddlewareMixin):
 
-    set_session_state_cookie = True
+    set_session_state_cookie = getattr(settings, 'KEYCLOAK_SESSION_STATE_COOKIE_ENABLED', True)
 
     def process_request(self, request):
         """
